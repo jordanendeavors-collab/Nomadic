@@ -23,6 +23,8 @@
       --star3: #cd7f32;
       --star4: #c0c0c0;
       --star5: #ffd700;
+    --vegan: #4ade80;
+    --local: #f59e0b;
     }
     
     @font-face {
@@ -311,6 +313,64 @@
     .detail-item.star-3 { border-left-color: var(--star3); }
     .detail-item.star-4 { border-left-color: var(--star4); }
     .detail-item.star-5 { border-left-color: var(--star5); }
+    .detail-item.vegan { border-left-color: var(--vegan); }
+    .detail-item.local { border-left-color: var(--local); }
+    
+    .booking-link.vegan {
+      border-color: var(--vegan);
+      color: var(--vegan);
+      background: rgba(74, 222, 128, 0.1);
+    }
+    .booking-link.vegan:hover {
+      background: var(--vegan);
+      color: var(--bg-primary);
+    }
+    
+    .dining-subnav {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .dining-subnav-btn {
+      padding: 0.5rem 1rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .dining-subnav-btn:hover { border-color: rgba(212, 175, 55, 0.5); color: var(--text-primary); }
+    .dining-subnav-btn.active { background: rgba(212, 175, 55, 0.2); border-color: var(--gold); color: var(--gold); }
+    .dining-subnav-btn.vegan-btn.active { background: rgba(74, 222, 128, 0.2); border-color: var(--vegan); color: var(--vegan); }
+    .dining-subnav-btn.local-btn.active { background: rgba(245, 158, 11, 0.2); border-color: var(--local); color: var(--local); }
+    
+    .reservation-card {
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(0,0,0,0.3) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+    }
+    .reservation-card h4 { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .reservation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+    .reservation-link {
+      display: flex; flex-direction: column; align-items: center; padding: 0.75rem;
+      background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px; text-decoration: none; color: var(--text-primary); transition: all 0.2s;
+    }
+    .reservation-link:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .reservation-link .icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .reservation-link .name { font-size: 0.85rem; font-weight: 600; }
+    .reservation-link .desc { font-size: 0.7rem; color: var(--text-secondary); text-align: center; }
+    
+    .local-delights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .local-delight-item { padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 4px; border-left: 3px solid var(--local); }
+    .local-delight-name { font-size: 1rem; font-weight: 600; color: var(--local); margin-bottom: 0.25rem; }
+    .local-delight-type { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .local-delight-desc { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; }
+
     
     .detail-item-label {
       font-size: 0.7rem;
@@ -545,7 +605,19 @@ const destinations = [
       { icon: '🎭', name: 'Broadway Show' }, { icon: '🗽', name: 'Statue of Liberty' }, { icon: '🏛️', name: 'Met Museum' },
       { icon: '🌳', name: 'Central Park' }, { icon: '🌉', name: 'Brooklyn Bridge Walk' }, { icon: '🍕', name: 'Food Tour' },
       { icon: '🔭', name: 'Empire State View' }, { icon: '🛍️', name: 'Fifth Avenue Shopping' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Eleven Madison Park', type: 'Fine Dining Vegan', price: '$$$$', note: 'Worlds best vegan, 3 Michelin stars' },
+      { name: 'Superiority Burger', type: 'Fast Casual', price: '$', note: 'East Village legend' },
+      { name: 'abcV', type: 'Upscale Vegetarian', price: '$$$', note: 'Jean-Georges plant-based' },
+      { name: 'Dirt Candy', type: 'Creative Vegetarian', price: '$$$', note: 'Amanda Cohen vegetable-forward' }
+    ],
+    localDelights: [
+      { name: 'NYC Pizza', type: 'Essential', desc: 'Joes, Di Fara, Lucali - fold it' },
+      { name: 'Bagel with Lox', type: 'Breakfast Icon', desc: 'Russ & Daughters, Ess-a-Bagel' },
+      { name: 'Pastrami Sandwich', type: 'Deli Classic', desc: 'Katzs since 1888' },
+      { name: 'Halal Cart', type: 'Street Food', desc: 'The Halal Guys or 53rd & 6th' }
+    ],
   },
   {
     id: 'ca-la', name: 'Los Angeles', state: 'California', country: 'USA', region: 'USA', emoji: '🌴',
@@ -578,7 +650,19 @@ const destinations = [
       { icon: '🎬', name: 'Hollywood Studio Tour' }, { icon: '🏖️', name: 'Santa Monica Pier' }, { icon: '🎢', name: 'Universal Studios' },
       { icon: '🎨', name: 'Getty Center' }, { icon: '⭐', name: 'Walk of Fame' }, { icon: '🛍️', name: 'Rodeo Drive' },
       { icon: '🌅', name: 'Griffith Observatory' }, { icon: '🌊', name: 'Venice Beach' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Crossroads Kitchen', type: 'Upscale Vegan', price: '$$$', note: 'Celebrity favorite, Tal Ronnen' },
+      { name: 'Gracias Madre', type: 'Mexican Vegan', price: '$$', note: 'Plant-based Mexican' },
+      { name: 'Cafe Gratitude', type: 'Organic Vegan', price: '$$', note: 'Affirmation-named dishes' },
+      { name: 'Sage Vegan Bistro', type: 'Comfort Vegan', price: '$$', note: 'Echo Park institution' }
+    ],
+    localDelights: [
+      { name: 'Korean BBQ', type: 'Must-Try', desc: 'Koreatown - Parks BBQ best' },
+      { name: 'Street Tacos', type: 'Essential', desc: 'Leos Tacos late-night al pastor' },
+      { name: 'French Dip', type: 'LA Invention', desc: 'Philippes or Coles' },
+      { name: 'Açaí Bowls', type: 'Beach Culture', desc: 'Backyard Bowls' }
+    ],
   },
   {
     id: 'fl-mia', name: 'Miami', state: 'Florida', country: 'USA', region: 'USA', emoji: '🌴',
@@ -612,7 +696,19 @@ const destinations = [
       { icon: '🏖️', name: 'South Beach' }, { icon: '🎨', name: 'Wynwood Walls' }, { icon: '🌴', name: 'Vizcaya Museum' },
       { icon: '🚤', name: 'Everglades Tour' }, { icon: '🎭', name: 'Art Deco Tour' }, { icon: '🍹', name: 'Little Havana Walk' },
       { icon: '🛥️', name: 'Biscayne Bay Cruise' }, { icon: '🦩', name: 'Flamingo Gardens' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Plant Miami', type: 'Upscale Vegan', price: '$$$', note: 'Sacred Space, gourmet' },
+      { name: 'Plntz', type: 'Fast Casual Vegan', price: '$$', note: 'South Beach quick service' },
+      { name: 'Full Bloom Vegan', type: 'Comfort Vegan', price: '$$', note: 'Miami Gardens soul' },
+      { name: 'Choices Cafe', type: 'Health Food', price: '$$', note: 'Coral Gables organic' }
+    ],
+    localDelights: [
+      { name: 'Cuban Sandwich', type: 'Essential', desc: 'Versailles or Sanguich de Miami' },
+      { name: 'Stone Crab', type: 'Seasonal Oct-May', desc: 'Joes Stone Crab legendary' },
+      { name: 'Ceviche', type: 'Latin Fusion', desc: 'CVI.CHE 105 Peruvian-style' },
+      { name: 'Café con Leche', type: 'Daily Ritual', desc: 'Any Little Havana ventanita' }
+    ],
   },
   {
     id: 'il-chi', name: 'Chicago', state: 'Illinois', country: 'USA', region: 'USA', emoji: '🌆',
@@ -644,7 +740,19 @@ const destinations = [
       { icon: '🏛️', name: 'Art Institute' }, { icon: '🌊', name: 'Lake Michigan Beach' }, { icon: '🎵', name: 'Blues Club' },
       { icon: '🏗️', name: 'Architecture Tour' }, { icon: '🍕', name: 'Deep Dish Crawl' }, { icon: '🌳', name: 'Millennium Park' },
       { icon: '🔭', name: 'Willis Tower Skydeck' }, { icon: '⚾', name: 'Wrigley Field' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Chicago Diner', type: 'Vegan Diner', price: '$$', note: 'Since 1983, meat-free pioneer' },
+      { name: 'Ground Control', type: 'Vegan Bar Food', price: '$$', note: 'Logan Square' },
+      { name: 'Handlebar', type: 'Vegetarian', price: '$$', note: 'Wicker Park' },
+      { name: 'Native Foods', type: 'Fast Casual Vegan', price: '$$', note: 'Multiple locations' }
+    ],
+    localDelights: [
+      { name: 'Deep Dish Pizza', type: 'Essential', desc: 'Lou Malnatis, Giordanos, Pequods' },
+      { name: 'Italian Beef', type: 'Chicago Original', desc: 'Als 1 or Portillos - wet w/ hot' },
+      { name: 'Chicago Dog', type: 'No Ketchup', desc: 'Any stand - never ketchup' },
+      { name: 'Garrett Popcorn', type: 'Sweet Treat', desc: 'Chicago Mix caramel+cheese' }
+    ],
   },
   {
     id: 'nv-lv', name: 'Las Vegas', state: 'Nevada', country: 'USA', region: 'USA', emoji: '🎰',
@@ -673,7 +781,17 @@ const destinations = [
       { icon: '🎰', name: 'Casino Gaming' }, { icon: '🎭', name: 'Cirque du Soleil' }, { icon: '🚁', name: 'Grand Canyon Heli' },
       { icon: '🍷', name: 'High Roller Happy Hour' }, { icon: '🎤', name: 'Residency Shows' }, { icon: '🛍️', name: 'Forum Shops' },
       { icon: '🌅', name: 'Red Rock Canyon' }, { icon: '💦', name: 'Pool Party' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Vegenation', type: 'Vegan Cafe', price: '$$', note: 'Downtown creative' },
+      { name: 'Chef Kennys', type: 'Vegan Asian', price: '$$', note: 'Chinatown' },
+      { name: 'Simply Pure', type: 'Raw Vegan', price: '$$', note: 'Container Park' }
+    ],
+    localDelights: [
+      { name: 'Buffet Culture', type: 'Vegas Classic', desc: 'Bacchanal, Wicked Spoon' },
+      { name: 'Steak', type: 'High Roller', desc: 'SW Steakhouse, Bazaar Meat' },
+      { name: 'Late Night Tacos', type: 'Essential', desc: 'Tacos El Gordo after casinos' }
+    ],
   },
   {
     id: 'tx-aus', name: 'Austin', state: 'Texas', country: 'USA', region: 'USA', emoji: '🎸',
@@ -702,7 +820,17 @@ const destinations = [
       { icon: '🎸', name: '6th Street Music' }, { icon: '🦇', name: 'Bat Bridge' }, { icon: '🍖', name: 'BBQ Trail' },
       { icon: '🏊', name: 'Barton Springs' }, { icon: '🛶', name: 'Lady Bird Lake' }, { icon: '🌮', name: 'Food Truck Parks' },
       { icon: '🎪', name: 'SXSW (March)' }, { icon: '🌳', name: 'Zilker Park' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Counter Culture', type: 'Vegan Comfort', price: '$$', note: 'East Austin' },
+      { name: 'Bouldin Creek Cafe', type: 'Vegetarian', price: '$$', note: 'South Austin since 2000' },
+      { name: 'Arlos', type: 'Vegan Food Truck', price: '$', note: 'Famous bacn cheezeburger' }
+    ],
+    localDelights: [
+      { name: 'BBQ', type: 'Essential', desc: 'Franklin 4hr wait, La Barbecue' },
+      { name: 'Breakfast Tacos', type: 'Daily Ritual', desc: 'Veracruz All Natural, Torchys' },
+      { name: 'Food Trucks', type: 'Austin Culture', desc: 'Rainey St, South Congress' }
+    ],
   },
   {
     id: 'wa-sea', name: 'Seattle', state: 'Washington', country: 'USA', region: 'USA', emoji: '☕',
@@ -735,7 +863,17 @@ const destinations = [
       { icon: '☕', name: 'Original Starbucks' }, { icon: '🐟', name: 'Pike Place Market' }, { icon: '🎸', name: 'MoPOP Museum' },
       { icon: '🔭', name: 'Space Needle' }, { icon: '🏔️', name: 'Mt. Rainier Day Trip' }, { icon: '🛶', name: 'Kayak Puget Sound' },
       { icon: '🎨', name: 'Chihuly Garden' }, { icon: '🦀', name: 'Seafood Crawl' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Plum Bistro', type: 'Upscale Vegan', price: '$$$', note: 'Capitol Hill' },
+      { name: 'Cafe Flora', type: 'Vegetarian', price: '$$', note: 'Madison Park brunch' },
+      { name: 'Wayward Vegan Cafe', type: 'Vegan Diner', price: '$$', note: 'Roosevelt' }
+    ],
+    localDelights: [
+      { name: 'Pike Place Seafood', type: 'Market Fresh', desc: 'Crab, salmon, oysters' },
+      { name: 'Coffee', type: 'Essential', desc: 'Elm, Victrola, not just Starbucks' },
+      { name: 'Teriyaki', type: 'Seattle Style', desc: 'Any strip mall teriyaki' }
+    ],
   },
   {
     id: 'ma-bos', name: 'Boston', state: 'Massachusetts', country: 'USA', region: 'USA', emoji: '🏛️',
@@ -767,7 +905,17 @@ const destinations = [
       { icon: '🚶', name: 'Freedom Trail' }, { icon: '🦞', name: 'Lobster Roll Tour' }, { icon: '⚾', name: 'Fenway Park' },
       { icon: '🎓', name: 'Harvard/MIT Tour' }, { icon: '🏛️', name: 'Museum of Fine Arts' }, { icon: '🍀', name: 'Irish Pubs' },
       { icon: '⛵', name: 'Harbor Islands' }, { icon: '🍂', name: 'Fall Foliage Drive' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Life Alive', type: 'Organic Cafe', price: '$$', note: 'Cambridge grain bowls' },
+      { name: 'Veggie Galaxy', type: 'Vegetarian Diner', price: '$$', note: 'Central Square' },
+      { name: 'True Bistro', type: 'Vegan Fine Dining', price: '$$$', note: 'Somerville' }
+    ],
+    localDelights: [
+      { name: 'Lobster Roll', type: 'Essential', desc: 'Neptune Oyster, James Hook' },
+      { name: 'Clam Chowder', type: 'New England', desc: 'Legal, Union Oyster House' },
+      { name: 'Cannoli', type: 'North End', desc: 'Mikes vs Modern Pastry' }
+    ],
   },
   {
     id: 'la-no', name: 'New Orleans', state: 'Louisiana', country: 'USA', region: 'USA', emoji: '🎺',
@@ -800,7 +948,17 @@ const destinations = [
       { icon: '🎺', name: 'Jazz on Frenchmen' }, { icon: '🍹', name: 'Bourbon Street' }, { icon: '👻', name: 'Cemetery/Ghost Tour' },
       { icon: '🐊', name: 'Swamp Tour' }, { icon: '🎭', name: 'Preservation Hall' }, { icon: '🦐', name: 'Food Tour' },
       { icon: '⚜️', name: 'Garden District Walk' }, { icon: '🎪', name: 'Mardi Gras World' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Seed', type: 'Vegan Soul', price: '$$', note: 'Lower Garden District' },
+      { name: 'Sweet Soulfood', type: 'Vegan Southern', price: '$$', note: 'Bywater' },
+      { name: 'Carmo', type: 'Tropical Vegetarian', price: '$$', note: 'Warehouse District' }
+    ],
+    localDelights: [
+      { name: 'Beignets', type: 'Essential', desc: 'Cafe Du Monde since 1862' },
+      { name: 'Po-Boy', type: 'NOLA Classic', desc: 'Parkway Bakery, debris' },
+      { name: 'Gumbo', type: 'Soul Food', desc: 'Dookys Chase, Commanders' }
+    ],
   },
   {
     id: 'co-den', name: 'Denver', state: 'Colorado', country: 'USA', region: 'USA', emoji: '⛷️',
@@ -829,7 +987,17 @@ const destinations = [
       { icon: '⛷️', name: 'Ski Day Trip' }, { icon: '🎸', name: 'Red Rocks Concert' }, { icon: '🍺', name: 'Brewery Tour' },
       { icon: '🏔️', name: 'Rocky Mountain NP' }, { icon: '🚴', name: 'Bike Cherry Creek' }, { icon: '🌿', name: 'Dispensary Tour' },
       { icon: '🎨', name: 'RiNo Art District' }, { icon: '🦬', name: 'Bison at RMNP' }
-    ]
+    ],
+    plantBased: [
+      { name: 'City O City', type: 'Vegan Bar', price: '$$', note: 'Capitol Hill late night' },
+      { name: 'Watercourse Foods', type: 'Vegetarian', price: '$$', note: 'All-day breakfast' },
+      { name: 'Meta Burger', type: 'Vegan Burgers', price: '$$', note: 'Multiple locations' }
+    ],
+    localDelights: [
+      { name: 'Green Chile', type: 'Colorado Style', desc: 'On everything' },
+      { name: 'Craft Beer', type: 'Essential', desc: '400+ breweries' },
+      { name: 'Farm-to-Table', type: 'Scene', desc: 'Frasca, Acorn' }
+    ],
   },
   // ============ MORE US DESTINATIONS ============
   {
@@ -859,7 +1027,17 @@ const destinations = [
       { icon: '🏜️', name: 'Grand Canyon Day Trip' }, { icon: '⛳', name: 'Championship Golf' }, { icon: '🧘', name: 'Sedona Vortex' },
       { icon: '🌵', name: 'Desert Botanical Garden' }, { icon: '🎨', name: 'Taliesin West' }, { icon: '🏊', name: 'Resort Pool Day' },
       { icon: '🚗', name: 'Scenic 89A Drive' }, { icon: '🥾', name: 'Camelback Hike' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Green New American', type: 'Vegetarian', price: '$$$', note: 'Phoenix seasonal' },
+      { name: 'Nami', type: 'Vegan Asian', price: '$$', note: 'Tempe' },
+      { name: 'Udupi Cafe', type: 'Indian Vegetarian', price: '$', note: 'South Indian' }
+    ],
+    localDelights: [
+      { name: 'Sonoran Hot Dog', type: 'Arizona Icon', desc: 'Bacon-wrapped, El Guero Canelo' },
+      { name: 'Chimichangas', type: 'Invented Here', desc: 'Macayos claims it' },
+      { name: 'Prickly Pear', type: 'Desert Flavor', desc: 'Margaritas, candies' }
+    ],
   },
   {
     id: 'hi-hnl', name: 'Honolulu/Oahu', state: 'Hawaii', country: 'USA', region: 'USA', emoji: '🌺',
@@ -891,7 +1069,17 @@ const destinations = [
       { icon: '🏖️', name: 'Waikiki Beach' }, { icon: '🎖️', name: 'Pearl Harbor' }, { icon: '🏄', name: 'North Shore Surf' },
       { icon: '🥾', name: 'Diamond Head Hike' }, { icon: '🍧', name: 'Shave Ice Tour' }, { icon: '🌺', name: 'Luau Experience' },
       { icon: '🐠', name: 'Hanauma Bay Snorkel' }, { icon: '🌋', name: 'Volcano Day Trip' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Ai Love Nalo', type: 'Vegan Cafe', price: '$$', note: 'Waimanalo farm-fresh' },
+      { name: 'Peace Cafe', type: 'Vegan Local', price: '$$', note: 'Honolulu Hawaiian vegan' },
+      { name: 'Down to Earth', type: 'Organic Market', price: '$$', note: 'Hot bar and deli' }
+    ],
+    localDelights: [
+      { name: 'Poke', type: 'Essential', desc: 'Ono Seafood, any supermarket counter' },
+      { name: 'Plate Lunch', type: 'Local Style', desc: 'Rainbows Drive-In, 2 scoops rice' },
+      { name: 'Shave Ice', type: 'Sweet Treat', desc: 'Matsumoto North Shore' }
+    ],
   },
   // ============ CANADA (23 Destinations) ============
   {
@@ -923,7 +1111,17 @@ const destinations = [
       { icon: '🗼', name: 'CN Tower EdgeWalk' }, { icon: '🏝️', name: 'Toronto Islands' }, { icon: '🎭', name: 'Theatre District' },
       { icon: '🍜', name: 'Kensington Market' }, { icon: '🏒', name: 'Hockey Hall of Fame' }, { icon: '🎬', name: 'TIFF Bell Lightbox' },
       { icon: '🌊', name: 'Niagara Falls Day Trip' }, { icon: '🍷', name: 'Distillery District' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Planta', type: 'Upscale Vegan', price: '$$$', note: 'Yorkville fine dining' },
+      { name: 'Fresh', type: 'Vegetarian', price: '$$', note: 'Multiple, Toronto institution' },
+      { name: 'Rosalinda', type: 'Vegan Mexican', price: '$$$', note: 'Financial District' }
+    ],
+    localDelights: [
+      { name: 'Peameal Bacon', type: 'Toronto Classic', desc: 'St Lawrence Market' },
+      { name: 'Poutine', type: 'Late Night', desc: 'Smokes Poutinerie' },
+      { name: 'Dim Sum', type: 'Sunday Tradition', desc: 'Markham or Rol San' }
+    ],
   },
   {
     id: 'bc-van', name: 'Vancouver', state: 'British Columbia', country: 'Canada', region: 'Canada', emoji: '🏔️',
@@ -956,7 +1154,17 @@ const destinations = [
       { icon: '🌲', name: 'Stanley Park Seawall' }, { icon: '🎿', name: 'Grouse Mountain' }, { icon: '🌉', name: 'Capilano Suspension Bridge' },
       { icon: '🐟', name: 'Granville Island Market' }, { icon: '🥟', name: 'Richmond Dim Sum' }, { icon: '🚡', name: 'Sea to Sky Gondola' },
       { icon: '🐋', name: 'Whale Watching' }, { icon: '🏔️', name: 'Whistler Day Trip' }
-    ]
+    ],
+    plantBased: [
+      { name: 'The Acorn', type: 'Vegetarian Fine', price: '$$$', note: 'Main Street tasting' },
+      { name: 'Meet', type: 'Vegan Comfort', price: '$$', note: 'Gastown/Main' },
+      { name: 'Heirloom', type: 'Vegetarian', price: '$$$', note: 'West End farm-to-table' }
+    ],
+    localDelights: [
+      { name: 'Sushi', type: 'Exceptional', desc: 'Tojos, Miku - best outside Japan' },
+      { name: 'Dim Sum', type: 'Richmond', desc: 'Capital of North America' },
+      { name: 'Japadog', type: 'Street Food', desc: 'Japanese hot dogs Robson' }
+    ],
   },
   {
     id: 'qc-mtl', name: 'Montreal', state: 'Quebec', country: 'Canada', region: 'Canada', emoji: '⚜️',
@@ -987,7 +1195,17 @@ const destinations = [
       { icon: '🏛️', name: 'Old Montreal Walk' }, { icon: '🥯', name: 'Bagel Pilgrimage' }, { icon: '🎷', name: 'Jazz Festival' },
       { icon: '⛪', name: 'Notre-Dame Basilica' }, { icon: '🎿', name: 'Mont Royal' }, { icon: '🎭', name: 'Cirque du Soleil HQ' },
       { icon: '🍁', name: 'Jean-Talon Market' }, { icon: '🎨', name: 'Plateau Walk' }
-    ]
+    ],
+    plantBased: [
+      { name: 'LOV', type: 'Upscale Vegan', price: '$$$', note: 'Old Montreal beautiful' },
+      { name: 'Aux Vivres', type: 'Vegan Institution', price: '$$', note: 'Mile End since 1997' },
+      { name: 'Sushi Momo', type: 'Vegan Sushi', price: '$$', note: 'Plateau creative' }
+    ],
+    localDelights: [
+      { name: 'Smoked Meat', type: 'Essential', desc: 'Schwartzs since 1928' },
+      { name: 'Montreal Bagels', type: 'Wood-Fired', desc: 'St-Viateur vs Fairmount 24/7' },
+      { name: 'Poutine', type: 'Quebec Born', desc: 'La Banquise 30+ varieties' }
+    ],
   },
   // ============ EUROPE (58 Destinations) ============
   {
@@ -1020,7 +1238,17 @@ const destinations = [
       { icon: '🗼', name: 'Eiffel Tower' }, { icon: '🎨', name: 'Louvre Museum' }, { icon: '⛪', name: 'Notre-Dame' },
       { icon: '🥐', name: 'Bakery Crawl' }, { icon: '🚶', name: 'Montmartre Walk' }, { icon: '🛍️', name: 'Champs-Élysées' },
       { icon: '🌹', name: 'Versailles Day Trip' }, { icon: '🍷', name: 'Wine Bar Hopping' }
-    ]
+    ],
+    plantBased: [
+      { name: 'ONA', type: 'Vegan Michelin', price: '$$$$', note: 'First vegan Michelin France' },
+      { name: 'Le Potager de Charlotte', type: 'Vegan Bistro', price: '$$', note: 'Batignolles cozy' },
+      { name: 'Wild & The Moon', type: 'Healthy Vegan', price: '$$', note: 'Multiple locations' }
+    ],
+    localDelights: [
+      { name: 'Croissants', type: 'Morning Essential', desc: 'Any boulangerie' },
+      { name: 'Steak Frites', type: 'Classic', desc: 'Le Relais de lEntrecôte' },
+      { name: 'Wine Bars', type: 'Aperitif', desc: 'Le Baron Rouge, natural wines' }
+    ],
   },
   {
     id: 'it-rom', name: 'Rome', state: 'Lazio', country: 'Italy', region: 'Europe', emoji: '🏛️',
@@ -1052,7 +1280,17 @@ const destinations = [
       { icon: '🏛️', name: 'Colosseum Tour' }, { icon: '⛪', name: 'Vatican & Sistine' }, { icon: '⛲', name: 'Trevi Fountain' },
       { icon: '🍝', name: 'Pasta Making Class' }, { icon: '🏺', name: 'Roman Forum' }, { icon: '🛵', name: 'Vespa Tour' },
       { icon: '🎨', name: 'Borghese Gallery' }, { icon: '🍦', name: 'Gelato Crawl' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Romeow Cat Bistrot', type: 'Vegan Cafe', price: '$$', note: 'Ostiense, with cats' },
+      { name: 'Ops!', type: 'Vegan Pizzeria', price: '$$', note: 'San Giovanni' },
+      { name: 'Il Margutta', type: 'Vegetarian', price: '$$$', note: 'Since 1979' }
+    ],
+    localDelights: [
+      { name: 'Cacio e Pepe', type: 'Roman Pasta', desc: 'Roscioli, Felice' },
+      { name: 'Carbonara', type: 'Roman Classic', desc: 'Da Enzo, Armando' },
+      { name: 'Gelato', type: 'Essential', desc: 'Giolitti, Fatamorgana' }
+    ],
   },
   {
     id: 'es-bcn', name: 'Barcelona', state: 'Catalonia', country: 'Spain', region: 'Europe', emoji: '🏗️',
@@ -1084,7 +1322,17 @@ const destinations = [
       { icon: '⛪', name: 'Sagrada Família' }, { icon: '🏗️', name: 'Park Güell' }, { icon: '🏖️', name: 'Barceloneta Beach' },
       { icon: '🍷', name: 'Gothic Quarter Tapas' }, { icon: '🎭', name: 'Flamenco Show' }, { icon: '⚽', name: 'Camp Nou Tour' },
       { icon: '🛒', name: 'La Boqueria Market' }, { icon: '🎨', name: 'Picasso Museum' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Flax & Kale', type: 'Flexitarian', price: '$$$', note: 'El Born mostly plant-based' },
+      { name: 'Teresa Carles', type: 'Vegetarian', price: '$$', note: 'Raval pioneer' },
+      { name: 'Rasoterra', type: 'Vegetarian', price: '$$', note: 'Gothic seasonal' }
+    ],
+    localDelights: [
+      { name: 'Pa amb Tomàquet', type: 'Essential', desc: 'Bread rubbed with tomato' },
+      { name: 'Tapas', type: 'Culture', desc: 'Cal Pep, Quimet y Quimet' },
+      { name: 'La Boqueria', type: 'Market', desc: 'Rambla market, jamón, juice' }
+    ],
   },
   {
     id: 'uk-lon', name: 'London', state: 'England', country: 'UK', region: 'Europe', emoji: '🇬🇧',
@@ -1116,7 +1364,17 @@ const destinations = [
       { icon: '👑', name: 'Buckingham Palace' }, { icon: '🏛️', name: 'British Museum (Free)' }, { icon: '🎭', name: 'West End Show' },
       { icon: '🍺', name: 'Historic Pub Crawl' }, { icon: '🏰', name: 'Tower of London' }, { icon: '🌳', name: 'Hyde Park Walk' },
       { icon: '🛒', name: 'Borough Market' }, { icon: '☕', name: 'Afternoon Tea' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Gauthier Soho', type: 'Vegan Michelin', price: '$$$$', note: 'First UK vegan Michelin' },
+      { name: 'Mildreds', type: 'Vegetarian Classic', price: '$$', note: 'Multiple since 1988' },
+      { name: 'The Gate', type: 'Vegetarian', price: '$$$', note: 'Hammersmith' }
+    ],
+    localDelights: [
+      { name: 'Full English', type: 'Breakfast', desc: 'The Wolseley, Regency Cafe' },
+      { name: 'Fish and Chips', type: 'Classic', desc: 'Poppies, Golden Hind' },
+      { name: 'Sunday Roast', type: 'Weekly', desc: 'Any pub, Yorkshire pudding' }
+    ],
   },
   {
     id: 'jp-tyo', name: 'Tokyo', state: 'Tokyo', country: 'Japan', region: 'Asia', emoji: '🗾',
@@ -1147,7 +1405,17 @@ const destinations = [
       { icon: '⛩️', name: 'Meiji Shrine' }, { icon: '🎮', name: 'Akihabara Gaming' }, { icon: '🍣', name: 'Tsukiji Sushi' },
       { icon: '🌸', name: 'Shinjuku Gyoen (Sakura)' }, { icon: '🗼', name: 'Tokyo Tower/Skytree' }, { icon: '👘', name: 'Asakusa Senso-ji' },
       { icon: '🎭', name: 'Robot Restaurant' }, { icon: '🛒', name: 'Harajuku Shopping' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Ain Soph Ripple', type: 'Vegan Cafe', price: '$$', note: 'Shinjuku famous pancakes' },
+      { name: 'Ts TanTan', type: 'Vegan Ramen', price: '$', note: 'Tokyo Station incredible' },
+      { name: 'Sougo', type: 'Shojin Ryori', price: '$$$', note: 'Buddhist temple cuisine' }
+    ],
+    localDelights: [
+      { name: 'Ramen', type: 'Essential', desc: 'Ichiran solo booth, Fuunji' },
+      { name: 'Sushi Breakfast', type: 'Must-Do', desc: 'Tsukiji outer market 6am' },
+      { name: 'Wagyu Beef', type: 'Splurge', desc: 'A5 grade at any yakiniku' }
+    ],
   },
   // ============ SOUTH AMERICA (45 Destinations) ============
   {
@@ -1180,7 +1448,17 @@ const destinations = [
       { icon: '💃', name: 'Tango Show & Lesson' }, { icon: '🥩', name: 'Parrilla Crawl' }, { icon: '🎨', name: 'La Boca Street Art' },
       { icon: '⚰️', name: 'Recoleta Cemetery' }, { icon: '🛍️', name: 'San Telmo Market' }, { icon: '🍷', name: 'Wine Tasting' },
       { icon: '⚽', name: 'Boca Juniors Game' }, { icon: '🏛️', name: 'Teatro Colón Tour' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Sacro', type: 'Vegan Fine Dining', price: '$$$', note: 'Palermo upscale' },
+      { name: 'Buenos Aires Verde', type: 'Vegan', price: '$$', note: 'Palermo Hollywood' },
+      { name: 'Artemisia', type: 'Vegetarian', price: '$$', note: 'San Telmo organic' }
+    ],
+    localDelights: [
+      { name: 'Asado', type: 'Essential', desc: 'Don Julio, La Cabrera parrilla' },
+      { name: 'Empanadas', type: 'Street Food', desc: 'El Sanjuanino, any corner' },
+      { name: 'Mate', type: 'Daily Ritual', desc: 'Shared gourd, bring thermos' }
+    ],
   },
   {
     id: 'br-rio', name: 'Rio de Janeiro', state: 'Rio de Janeiro', country: 'Brazil', region: 'South America', emoji: '🏖️',
@@ -1212,7 +1490,17 @@ const destinations = [
       { icon: '✝️', name: 'Christ the Redeemer' }, { icon: '🏖️', name: 'Ipanema/Copacabana' }, { icon: '🚠', name: 'Sugarloaf Cable Car' },
       { icon: '💃', name: 'Samba School Visit' }, { icon: '🥾', name: 'Tijuca Forest Hike' }, { icon: '⚽', name: 'Maracanã Stadium' },
       { icon: '🎨', name: 'Santa Teresa Walk' }, { icon: '🍹', name: 'Caipirinha Class' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Teva', type: 'Vegetarian', price: '$$', note: 'Jardim Botânico buffet' },
+      { name: 'Refeitório Orgânico', type: 'Organic', price: '$$', note: 'Pay by weight' },
+      { name: 'Naturalie Bistrô', type: 'Health Food', price: '$$', note: 'Leblon organic' }
+    ],
+    localDelights: [
+      { name: 'Feijoada', type: 'Saturday Tradition', desc: 'Black bean stew ritual' },
+      { name: 'Churrasco', type: 'Brazilian BBQ', desc: 'Fogo de Chão endless meat' },
+      { name: 'Açaí Bowl', type: 'Beach Essential', desc: 'Any beach stand post-surf' }
+    ],
   },
   // ============ CARIBBEAN (15 Destinations) ============
   {
@@ -1245,7 +1533,16 @@ const destinations = [
       { icon: '🏖️', name: 'Doctor\'s Cave Beach' }, { icon: '🎶', name: 'Bob Marley Museum' }, { icon: '🌊', name: 'Dunn\'s River Falls' },
       { icon: '🍗', name: 'Jerk Center Tour' }, { icon: '🛶', name: 'Martha Brae Rafting' }, { icon: '🌴', name: 'Luminous Lagoon' },
       { icon: '🏌️', name: 'Half Moon Golf' }, { icon: '🍹', name: 'Rum Tasting' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Ital Food', type: 'Rastafarian', price: '$', note: 'Traditional plant-based Rasta cuisine' },
+      { name: 'Good Hope Organic', type: 'Farm-to-Table', price: '$$', note: 'Falmouth organic estate' }
+    ],
+    localDelights: [
+      { name: 'Jerk Chicken', type: 'Essential', desc: 'Scotchies, any roadside pit' },
+      { name: 'Ackee and Saltfish', type: 'National Dish', desc: 'Any local spot, breakfast' },
+      { name: 'Rum Punch', type: 'Island Cocktail', desc: 'Every bar has their recipe' }
+    ],
   },
   // ============ ASIA (25 Destinations) ============
   {
@@ -1277,7 +1574,17 @@ const destinations = [
       { icon: '⛪', name: 'Grand Palace & Wat Pho' }, { icon: '🛕', name: 'Temple Hopping' }, { icon: '🍜', name: 'Street Food Tour' },
       { icon: '🛶', name: 'Floating Markets' }, { icon: '💆', name: 'Thai Massage' }, { icon: '🛍️', name: 'Chatuchak Market' },
       { icon: '🌃', name: 'Rooftop Bar Crawl' }, { icon: '🚤', name: 'Chao Phraya Cruise' }
-    ]
+    ],
+    plantBased: [
+      { name: 'May Veggie Home', type: 'Vegan Thai', price: '$', note: 'Chinatown incredible variety' },
+      { name: 'Broccoli Revolution', type: 'Health Vegan', price: '$$', note: 'Sukhumvit' },
+      { name: 'Veganerie', type: 'Modern Vegan', price: '$$', note: 'Instagram-worthy' }
+    ],
+    localDelights: [
+      { name: 'Pad Thai', type: 'Essential', desc: 'Thipsamai wrapped in egg' },
+      { name: 'Som Tam', type: 'Spicy Classic', desc: 'Green papaya, spice at your risk' },
+      { name: 'Mango Sticky Rice', type: 'Dessert', desc: 'Mae Varee BTS Thong Lo' }
+    ],
   },
   // ============ OCEANIA (12 Destinations) ============
   {
@@ -1310,7 +1617,17 @@ const destinations = [
       { icon: '🎭', name: 'Opera House Tour' }, { icon: '🏖️', name: 'Bondi Beach Walk' }, { icon: '🌉', name: 'Harbour Bridge Climb' },
       { icon: '🐨', name: 'Taronga Zoo' }, { icon: '🛒', name: 'Fish Market Breakfast' }, { icon: '⛵', name: 'Harbour Sail' },
       { icon: '🍷', name: 'Hunter Valley Day Trip' }, { icon: '🏄', name: 'Manly Ferry & Surf' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Yellow', type: 'Vegetarian Fine', price: '$$$', note: 'Potts Point Brent Savage' },
+      { name: 'Gigi Pizzeria', type: 'Vegan Pizza', price: '$$', note: 'Newtown vegan pies' },
+      { name: 'Soul Burger', type: 'Vegan Burgers', price: '$$', note: 'Multiple locations' }
+    ],
+    localDelights: [
+      { name: 'Flat White', type: 'Coffee Essential', desc: 'Australia invented it' },
+      { name: 'Sydney Rock Oysters', type: 'Fresh', desc: 'Sydney Fish Market' },
+      { name: 'Meat Pie', type: 'Aussie Classic', desc: 'Harrys Cafe de Wheels' }
+    ],
   },
   // ============ AFRICA & MIDDLE EAST (15 Destinations) ============
   {
@@ -1340,7 +1657,17 @@ const destinations = [
       { icon: '🏛️', name: 'Medina & Souks' }, { icon: '🌹', name: 'Jardin Majorelle' }, { icon: '🧖', name: 'Traditional Hammam' },
       { icon: '🏔️', name: 'Atlas Mountains Day' }, { icon: '🐪', name: 'Sahara Excursion' }, { icon: '🍵', name: 'Mint Tea Ceremony' },
       { icon: '🧶', name: 'Berber Rug Shopping' }, { icon: '🍲', name: 'Cooking Class' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Earth Cafe', type: 'Vegan', price: '$$', note: 'Medina organic vegan' },
+      { name: 'Henna Cafe', type: 'Vegetarian', price: '$$', note: 'Medina rooftop views' },
+      { name: 'Le Jardin', type: 'Vegetarian Options', price: '$$$', note: 'Garden setting' }
+    ],
+    localDelights: [
+      { name: 'Tagine', type: 'Essential', desc: 'Slow-cooked clay pot everywhere' },
+      { name: 'Couscous Friday', type: 'Tradition', desc: 'Friday lunch tradition' },
+      { name: 'Mint Tea', type: 'Ritual', desc: 'Poured from height, every meal' }
+    ],
   },
   {
     id: 'ae-dxb', name: 'Dubai', state: 'Dubai', country: 'UAE', region: 'Middle East', emoji: '🇦🇪',
@@ -1372,7 +1699,17 @@ const destinations = [
       { icon: '🏙️', name: 'Burj Khalifa Top' }, { icon: '🛍️', name: 'Dubai Mall' }, { icon: '🏜️', name: 'Desert Safari' },
       { icon: '🛥️', name: 'Palm Jumeirah Cruise' }, { icon: '🏖️', name: 'JBR Beach' }, { icon: '🕌', name: 'Old Dubai & Souks' },
       { icon: '💧', name: 'Aquaventure Waterpark' }, { icon: '🍽️', name: 'Friday Brunch' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Wild & The Moon', type: 'Healthy Vegan', price: '$$$', note: 'Alserkal Avenue' },
+      { name: 'Soul Santé Cafe', type: 'Organic', price: '$$', note: 'Multiple healthy' },
+      { name: 'Bounty Beets', type: 'Plant-Based', price: '$$', note: 'DIFC health-focused' }
+    ],
+    localDelights: [
+      { name: 'Shawarma', type: 'Essential', desc: 'Al Mallah, any stand late night' },
+      { name: 'Friday Brunch', type: 'Dubai Institution', desc: 'All-you-can at hotels' },
+      { name: 'Camel Burger', type: 'Adventurous', desc: 'Local House Restaurant' }
+    ],
   }
 ,
   // ============ MORE USA DESTINATIONS ============
@@ -1403,7 +1740,17 @@ const destinations = [
       { icon: '🌳', name: 'Forsyth Park' }, { icon: '👻', name: 'Ghost Tour' }, { icon: '🚶', name: 'Historic Squares Walk' },
       { icon: '🍽️', name: 'Southern Food Tour' }, { icon: '⛪', name: 'Cathedral of St. John' }, { icon: '🏠', name: 'Mercer-Williams House' },
       { icon: '🚢', name: 'River Street' }, { icon: '🏝️', name: 'Tybee Island Day Trip' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Fox & Fig Cafe', type: 'Vegan', price: '$$', note: 'Starland District' },
+      { name: 'Kayak Kafe', type: 'Vegetarian', price: '$$', note: 'Healthy breakfast' },
+      { name: 'Sentient Bean', type: 'Vegan Friendly', price: '$', note: 'Coffee house' }
+    ],
+    localDelights: [
+      { name: 'Shrimp and Grits', type: 'Low Country', desc: 'Mrs Wilkes, Olde Pink House' },
+      { name: 'Fried Chicken', type: 'Southern', desc: 'Mrs Wilkes family-style' },
+      { name: 'Pralines', type: 'Sweet Treat', desc: 'River Street Sweets' }
+    ],
   },
   {
     id: 'tn-nas', name: 'Nashville', state: 'Tennessee', country: 'USA', region: 'USA', emoji: '🎸',
@@ -1432,7 +1779,17 @@ const destinations = [
       { icon: '🎸', name: 'Broadway Honky Tonks' }, { icon: '🎤', name: 'Grand Ole Opry' }, { icon: '🌶️', name: 'Hot Chicken Trail' },
       { icon: '🎵', name: 'Country Music Hall of Fame' }, { icon: '🏛️', name: 'The Parthenon' }, { icon: '🍺', name: 'Craft Brewery Tour' },
       { icon: '🏠', name: 'Belle Meade Plantation' }, { icon: '🎭', name: 'Ryman Auditorium' }
-    ]
+    ],
+    plantBased: [
+      { name: 'The Wild Cow', type: 'Vegetarian', price: '$$', note: 'East Nashville veggie' },
+      { name: 'Graze', type: 'Vegan', price: '$$', note: 'Hillsboro Village' },
+      { name: 'AVO', type: 'Vegan Mexican', price: '$$', note: 'Midtown Tex-Mex' }
+    ],
+    localDelights: [
+      { name: 'Hot Chicken', type: 'Essential', desc: 'Princes, Hatties B - spice levels' },
+      { name: 'Meat and Three', type: 'Southern', desc: 'Arnolds Country Kitchen' },
+      { name: 'Biscuits', type: 'Breakfast', desc: 'Loveless Cafe, Biscuit Love' }
+    ],
   },
   {
     id: 'sc-chs', name: 'Charleston', state: 'South Carolina', country: 'USA', region: 'USA', emoji: '🏛️',
@@ -1463,7 +1820,17 @@ const destinations = [
       { icon: '🏛️', name: 'Historic District Walk' }, { icon: '🏖️', name: 'Folly Beach' }, { icon: '🏠', name: 'Plantation Tours' },
       { icon: '🦪', name: 'Oyster Roast' }, { icon: '⚓', name: 'Fort Sumter' }, { icon: '🛒', name: 'City Market' },
       { icon: '🌳', name: 'Battery Promenade' }, { icon: '🍤', name: 'Lowcountry Food Tour' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Basic Kitchen', type: 'Healthy', price: '$$', note: 'King Street grain bowls' },
+      { name: 'The Harbinger', type: 'Vegetarian', price: '$$', note: 'North Charleston' },
+      { name: 'Verde', type: 'Vegetarian', price: '$$', note: 'Downtown healthy' }
+    ],
+    localDelights: [
+      { name: 'Shrimp and Grits', type: 'Essential', desc: 'Hominy Grill, Poogans' },
+      { name: 'She-Crab Soup', type: 'Charleston Classic', desc: '82 Queen, Husk' },
+      { name: 'Low Country Boil', type: 'Feast', desc: 'Shrimp, sausage, corn' }
+    ],
   },
   {
     id: 'nc-ash', name: 'Asheville', state: 'North Carolina', country: 'USA', region: 'USA', emoji: '🏔️',
@@ -1492,7 +1859,17 @@ const destinations = [
       { icon: '🏰', name: 'Biltmore Estate' }, { icon: '🍺', name: 'Brewery Trail' }, { icon: '🛣️', name: 'Blue Ridge Parkway' },
       { icon: '🎨', name: 'River Arts District' }, { icon: '🥾', name: 'Hiking Trails' }, { icon: '🌊', name: 'Waterfall Chase' },
       { icon: '🎸', name: 'Downtown Music Scene' }, { icon: '🧘', name: 'Wellness Retreats' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Plant', type: 'Vegan Fine Dining', price: '$$$', note: 'Downtown upscale' },
+      { name: 'Laughing Seed', type: 'Vegetarian', price: '$$', note: 'Since 1991' },
+      { name: 'Rosettas Kitchen', type: 'Vegan Comfort', price: '$', note: 'Affordable' }
+    ],
+    localDelights: [
+      { name: 'Craft Beer', type: 'Essential', desc: '100+ breweries per capita' },
+      { name: 'BBQ', type: 'Carolina Style', desc: '12 Bones, Buxton Hall vinegar' },
+      { name: 'Biscuits', type: 'Breakfast', desc: 'Biscuit Head massive creative' }
+    ],
   },
   {
     id: 'or-pdx', name: 'Portland', state: 'Oregon', country: 'USA', region: 'USA', emoji: '🌲',
@@ -1521,7 +1898,17 @@ const destinations = [
       { icon: '🌹', name: 'Rose Garden' }, { icon: '🍩', name: 'Donut Tour' }, { icon: '🍺', name: 'Brewery District' },
       { icon: '📚', name: 'Powell\'s Books' }, { icon: '🌲', name: 'Forest Park Hike' }, { icon: '🚃', name: 'Pearl District Walk' },
       { icon: '🌊', name: 'Columbia Gorge Day' }, { icon: '🏔️', name: 'Mt. Hood Trip' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Farm Spirit', type: 'Vegan Fine Dining', price: '$$$$', note: 'Buckman tasting menu' },
+      { name: 'Bye and Bye', type: 'Vegan Bar', price: '$$', note: 'Alberta comfort' },
+      { name: 'Prasad', type: 'Raw Vegan', price: '$$', note: 'Pearl Ayurvedic' }
+    ],
+    localDelights: [
+      { name: 'Food Carts', type: 'Essential', desc: 'Pods everywhere, Alder downtown' },
+      { name: 'Coffee', type: 'Third Wave', desc: 'Stumptown, Coava, Heart' },
+      { name: 'Donuts', type: 'Cult', desc: 'Voodoo, Blue Star upscale' }
+    ],
   },
   {
     id: 'pa-phl', name: 'Philadelphia', state: 'Pennsylvania', country: 'USA', region: 'USA', emoji: '🔔',
@@ -1550,7 +1937,17 @@ const destinations = [
       { icon: '🔔', name: 'Liberty Bell' }, { icon: '🏛️', name: 'Independence Hall' }, { icon: '🎨', name: 'Art Museum + Rocky Steps' },
       { icon: '🥩', name: 'Cheesesteak Tour' }, { icon: '⚖️', name: 'Constitution Center' }, { icon: '🍺', name: 'Yards Brewery' },
       { icon: '🏙️', name: 'City Hall Tower' }, { icon: '🛒', name: 'Reading Terminal' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Vedge', type: 'Vegan Fine Dining', price: '$$$', note: 'Nationally acclaimed' },
+      { name: 'V Street', type: 'Vegan Street Food', price: '$$', note: 'Global flavors' },
+      { name: 'HipCityVeg', type: 'Fast Casual', price: '$', note: 'Multiple quick' }
+    ],
+    localDelights: [
+      { name: 'Cheesesteak', type: 'Essential', desc: 'Pats vs Genos or Johns Roast Pork' },
+      { name: 'Roast Pork Sandwich', type: 'Local Secret', desc: 'Johns, DiNics' },
+      { name: 'Reading Terminal', type: 'Food Hall', desc: 'PA Dutch, everything' }
+    ],
   },
   {
     id: 'mn-msp', name: 'Minneapolis', state: 'Minnesota', country: 'USA', region: 'USA', emoji: '🌊',
@@ -1579,7 +1976,17 @@ const destinations = [
       { icon: '🏊', name: 'Chain of Lakes' }, { icon: '💜', name: 'Paisley Park (Prince)' }, { icon: '🎭', name: 'Guthrie Theater' },
       { icon: '🛍️', name: 'Mall of America' }, { icon: '🌉', name: 'Stone Arch Bridge' }, { icon: '🎨', name: 'Walker Art Center' },
       { icon: '🏟️', name: 'US Bank Stadium' }, { icon: '🍺', name: 'Northeast Brewery Crawl' }
-    ]
+    ],
+    plantBased: [
+      { name: 'J. Selbys', type: 'Vegan Comfort', price: '$$', note: 'St Paul Southern vegan' },
+      { name: 'Herbivorous Butcher', type: 'Vegan Deli', price: '$$', note: 'NE Minneapolis' },
+      { name: 'Pizza Luce', type: 'Vegan Options', price: '$$', note: 'Great vegan pizza' }
+    ],
+    localDelights: [
+      { name: 'Juicy Lucy', type: 'MN Original', desc: 'Cheese-stuffed, Matts vs 5-8 Club' },
+      { name: 'Hotdish', type: 'Comfort', desc: 'Tater tot casserole' },
+      { name: 'State Fair Food', type: 'August', desc: 'Everything on a stick' }
+    ],
   },
   {
     id: 'dc', name: 'Washington DC', state: 'District of Columbia', country: 'USA', region: 'USA', emoji: '🏛️',
@@ -1608,7 +2015,17 @@ const destinations = [
       { icon: '🏛️', name: 'National Mall' }, { icon: '🖼️', name: 'Smithsonian Museums' }, { icon: '🌸', name: 'Cherry Blossoms' },
       { icon: '📜', name: 'Capitol Building Tour' }, { icon: '🪦', name: 'Arlington Cemetery' }, { icon: '🏠', name: 'White House Visit' },
       { icon: '🎭', name: 'Kennedy Center' }, { icon: '🛒', name: 'Georgetown Walk' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Fancy Radish', type: 'Vegan', price: '$$$', note: 'H Street upscale' },
+      { name: 'NuVegan Cafe', type: 'Vegan Soul', price: '$$', note: 'Soul food vegan' },
+      { name: 'Shouk', type: 'Middle Eastern Vegan', price: '$$', note: 'Mt Vernon Israeli' }
+    ],
+    localDelights: [
+      { name: 'Half-Smoke', type: 'DC Original', desc: 'Bens Chili Bowl since 1958' },
+      { name: 'Ethiopian', type: 'Little Ethiopia', desc: 'U Street, largest outside Africa' },
+      { name: 'Crab Cakes', type: 'Maryland Style', desc: 'Old Ebbitt Grill' }
+    ],
   },
   // ============ MORE EUROPE ============
   {
@@ -1641,7 +2058,17 @@ const destinations = [
       { icon: '🛶', name: 'Gondola Ride' }, { icon: '⛪', name: 'St. Marks Basilica' }, { icon: '🎭', name: 'Carnival (Feb-Mar)' },
       { icon: '🏛️', name: 'Doges Palace' }, { icon: '🌉', name: 'Rialto Bridge' }, { icon: '🔮', name: 'Murano Glass Factory' },
       { icon: '🎨', name: 'Accademia Gallery' }, { icon: '🍷', name: 'Cicchetti Crawl' }
-    ]
+    ],
+    plantBased: [
+      { name: 'La Tecia Vegana', type: 'Vegan', price: '$$', note: 'Cannaregio Venetian vegan' },
+      { name: 'Le Spighe', type: 'Organic', price: '$$', note: 'Santa Croce organic' },
+      { name: 'Frarys', type: 'Vegetarian', price: '$$', note: 'San Polo Greek-Middle Eastern' }
+    ],
+    localDelights: [
+      { name: 'Cicchetti', type: 'Essential', desc: 'Small bites, bar hopping bacari' },
+      { name: 'Risotto al Nero', type: 'Venetian', desc: 'Squid ink risotto black delicious' },
+      { name: 'Spritz', type: 'Aperitivo', desc: 'Aperol Spritz invented here' }
+    ],
   },
   {
     id: 'it-flo', name: 'Florence', state: 'Tuscany', country: 'Italy', region: 'Europe', emoji: '🎨',
@@ -1670,7 +2097,17 @@ const destinations = [
       { icon: '⛪', name: 'Duomo Climb' }, { icon: '🎨', name: 'Uffizi Gallery' }, { icon: '🗿', name: 'Accademia (David)' },
       { icon: '🌉', name: 'Ponte Vecchio' }, { icon: '🍷', name: 'Chianti Day Trip' }, { icon: '👜', name: 'Leather Shopping' },
       { icon: '🏛️', name: 'Palazzo Pitti' }, { icon: '🥩', name: 'Bistecca Experience' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Brac', type: 'Vegetarian', price: '$$', note: 'Santa Croce bookstore cafe' },
+      { name: 'Il Vegetariano', type: 'Vegetarian Buffet', price: '$', note: 'Santo Spirito' },
+      { name: 'Carduccio', type: 'Organic', price: '$$', note: 'Artisan district organic' }
+    ],
+    localDelights: [
+      { name: 'Bistecca Fiorentina', type: 'Essential', desc: 'Massive T-bone, Il Latini' },
+      { name: 'Lampredotto', type: 'Street Food', desc: 'Tripe sandwich any cart' },
+      { name: 'Schiacciata', type: 'Flatbread', desc: 'AllAntico Vinaio' }
+    ],
   },
   {
     id: 'nl-ams', name: 'Amsterdam', state: 'North Holland', country: 'Netherlands', region: 'Europe', emoji: '🌷',
@@ -1702,7 +2139,17 @@ const destinations = [
       { icon: '🎨', name: 'Van Gogh Museum' }, { icon: '📖', name: 'Anne Frank House' }, { icon: '🚲', name: 'Bike the Canals' },
       { icon: '🌷', name: 'Keukenhof (Spring)' }, { icon: '🍺', name: 'Heineken Experience' }, { icon: '🏛️', name: 'Rijksmuseum' },
       { icon: '🌃', name: 'Red Light District Walk' }, { icon: '🧀', name: 'Cheese Shop Tour' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Avocado Show', type: 'Healthy', price: '$$', note: 'De Pijp avocado everything' },
+      { name: 'Meatless District', type: 'Vegan', price: '$$', note: 'De Pijp comfort' },
+      { name: 'TerraZen Centre', type: 'Vegan Asian', price: '$$', note: 'Jordaan Japanese' }
+    ],
+    localDelights: [
+      { name: 'Rijsttafel', type: 'Colonial Heritage', desc: 'Indonesian rice table' },
+      { name: 'Bitterballen', type: 'Bar Snack', desc: 'Fried meatballs with mustard' },
+      { name: 'Stroopwafels', type: 'Sweet', desc: 'Fresh from Albert Cuypmarkt' }
+    ],
   },
   {
     id: 'de-ber', name: 'Berlin', state: 'Berlin', country: 'Germany', region: 'Europe', emoji: '🐻',
@@ -1731,7 +2178,17 @@ const destinations = [
       { icon: '🧱', name: 'Berlin Wall Memorial' }, { icon: '🚪', name: 'Brandenburg Gate' }, { icon: '🎨', name: 'Museum Island' },
       { icon: '🎤', name: 'East Side Gallery' }, { icon: '🪩', name: 'Berghain (Maybe)' }, { icon: '🏛️', name: 'Reichstag Dome' },
       { icon: '🛒', name: 'Flea Market Sunday' }, { icon: '🌳', name: 'Tiergarten' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Kopps', type: 'Vegan Fine Dining', price: '$$$', note: 'Mitte elegant brunch' },
+      { name: '1990 Vegan Living', type: 'Vegan Vietnamese', price: '$$', note: 'Prenzlauer Berg' },
+      { name: 'Lucky Leek', type: 'Vegan Gourmet', price: '$$$', note: 'Tasting menus' }
+    ],
+    localDelights: [
+      { name: 'Currywurst', type: 'Berlin Invention', desc: 'Curry 36 or Konnopkes' },
+      { name: 'Döner Kebab', type: 'Berlin Style', desc: 'Mustafas, any Imbiss' },
+      { name: 'Club Mate', type: 'Berlin Fuel', desc: 'Caffeinated club essential' }
+    ],
   },
   {
     id: 'pt-lis', name: 'Lisbon', state: 'Lisbon', country: 'Portugal', region: 'Europe', emoji: '🚃',
@@ -1762,7 +2219,17 @@ const destinations = [
       { icon: '🚃', name: 'Tram 28 Ride' }, { icon: '🥧', name: 'Pastéis de Belém' }, { icon: '🎵', name: 'Fado in Alfama' },
       { icon: '🏰', name: 'São Jorge Castle' }, { icon: '⛪', name: 'Jerónimos Monastery' }, { icon: '🌉', name: 'Sintra Day Trip' },
       { icon: '🛒', name: 'LX Factory' }, { icon: '🏖️', name: 'Cascais Beach' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Food Temple', type: 'Vegan', price: '$$', note: 'Alfama vegan buffet' },
+      { name: 'Ao 26', type: 'Vegan', price: '$$', note: 'Baixa plant-based' },
+      { name: 'PSI', type: 'Vegetarian', price: '$$', note: 'Principe Real garden' }
+    ],
+    localDelights: [
+      { name: 'Pastéis de Nata', type: 'Essential', desc: 'Pastéis de Belém since 1837' },
+      { name: 'Bacalhau', type: 'National Fish', desc: 'Salt cod 365 ways' },
+      { name: 'Ginjinha', type: 'Cherry Liqueur', desc: 'Shots at A Ginjinha Rossio' }
+    ],
   },
   {
     id: 'gr-ath', name: 'Athens', state: 'Attica', country: 'Greece', region: 'Europe', emoji: '🏛️',
@@ -1794,7 +2261,17 @@ const destinations = [
       { icon: '🏛️', name: 'Acropolis' }, { icon: '🏺', name: 'National Archaeological Museum' }, { icon: '🛒', name: 'Plaka District' },
       { icon: '🏖️', name: 'Vouliagmeni Beach' }, { icon: '⛴️', name: 'Island Day Trip' }, { icon: '🍴', name: 'Taverna Crawl' },
       { icon: '🌅', name: 'Lycabettus Hill Sunset' }, { icon: '🥙', name: 'Food Tour' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Mama Tierra', type: 'Vegan', price: '$$', note: 'Syntagma street food' },
+      { name: 'Avocado', type: 'Vegetarian', price: '$$', note: 'Monastiraki healthy' },
+      { name: 'Cookoomela', type: 'Vegetarian', price: '$$', note: 'Pagrati mushroom' }
+    ],
+    localDelights: [
+      { name: 'Souvlaki', type: 'Essential', desc: 'Kostas Syntagma, any grill' },
+      { name: 'Mezze', type: 'Sharing Culture', desc: 'Tzatziki, dolmades, fava' },
+      { name: 'Greek Coffee', type: 'Tradition', desc: 'Thick strong, read the grounds' }
+    ],
   },
   // ============ MORE ASIA ============
   {
@@ -1827,7 +2304,17 @@ const destinations = [
       { icon: '🌳', name: 'Gardens by the Bay' }, { icon: '🏊', name: 'Marina Bay Sands Pool' }, { icon: '🍜', name: 'Hawker Center Crawl' },
       { icon: '🐒', name: 'Singapore Zoo' }, { icon: '🛍️', name: 'Orchard Road Shopping' }, { icon: '🎰', name: 'Sentosa Island' },
       { icon: '🌃', name: 'Clarke Quay Nightlife' }, { icon: '🕌', name: 'Little India/Chinatown' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Whole Earth', type: 'Vegetarian', price: '$$$', note: 'Ann Siang Peranakan' },
+      { name: 'Afterglow', type: 'Raw Vegan', price: '$$', note: 'Keong Saik raw' },
+      { name: 'LingZhi', type: 'Vegetarian', price: '$$', note: 'Buddhist vegetarian' }
+    ],
+    localDelights: [
+      { name: 'Hawker Centers', type: 'Essential', desc: 'Maxwell, Old Airport Road' },
+      { name: 'Hainanese Chicken Rice', type: 'National', desc: 'Tian Tian Maxwell' },
+      { name: 'Chili Crab', type: 'Iconic', desc: 'Jumbo Seafood messy delicious' }
+    ],
   },
   {
     id: 'vn-hcm', name: 'Ho Chi Minh City', state: 'Ho Chi Minh', country: 'Vietnam', region: 'Asia', emoji: '🛵',
@@ -1858,7 +2345,17 @@ const destinations = [
       { icon: '🏛️', name: 'War Remnants Museum' }, { icon: '🕳️', name: 'Cu Chi Tunnels' }, { icon: '🛵', name: 'Motorbike Food Tour' },
       { icon: '☕', name: 'Coffee Shop Hopping' }, { icon: '⛪', name: 'Notre-Dame Cathedral' }, { icon: '📮', name: 'Central Post Office' },
       { icon: '🛒', name: 'Ben Thanh Market' }, { icon: '🌅', name: 'Saigon River Cruise' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Hum Vegetarian', type: 'Vegan Fine Dining', price: '$$', note: 'Multiple upscale vegan' },
+      { name: 'Nha Hang Chay', type: 'Buddhist Vegetarian', price: '$', note: 'Traditional throughout' },
+      { name: 'Organik House', type: 'Organic', price: '$$', note: 'District 1 farm-to-table' }
+    ],
+    localDelights: [
+      { name: 'Pho', type: 'Essential', desc: 'Pho Hoa Pasteur, any corner' },
+      { name: 'Banh Mi', type: 'Street Food', desc: 'Huynh Hoa, best sandwich world' },
+      { name: 'Vietnamese Coffee', type: 'Ritual', desc: 'Ca phe sua da, strong sweet' }
+    ],
   },
   {
     id: 'id-dps', name: 'Bali', state: 'Bali', country: 'Indonesia', region: 'Asia', emoji: '🌺',
@@ -1887,7 +2384,17 @@ const destinations = [
       { icon: '⛩️', name: 'Tanah Lot Temple' }, { icon: '🌾', name: 'Tegallalang Rice Terraces' }, { icon: '🧘', name: 'Ubud Yoga' },
       { icon: '🏄', name: 'Uluwatu Surfing' }, { icon: '🐒', name: 'Monkey Forest' }, { icon: '🌋', name: 'Mt. Batur Sunrise' },
       { icon: '💆', name: 'Balinese Spa' }, { icon: '🌊', name: 'Gili Islands Day Trip' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Alchemy', type: 'Raw Vegan', price: '$$', note: 'Ubud famous salad bar' },
+      { name: 'Sayuri Healing Food', type: 'Raw Vegan', price: '$$', note: 'Ubud Japanese raw' },
+      { name: 'Moksa', type: 'Farm Vegan', price: '$$', note: 'Ubud permaculture' }
+    ],
+    localDelights: [
+      { name: 'Babi Guling', type: 'Ceremonial', desc: 'Suckling pig Ibu Oka Ubud' },
+      { name: 'Nasi Campur', type: 'Daily Meal', desc: 'Mixed rice at warungs' },
+      { name: 'Smoothie Bowls', type: 'Health Scene', desc: 'Ubud Canggu world-famous' }
+    ],
   },
   // ============ MORE CARIBBEAN ============
   {
@@ -1921,7 +2428,15 @@ const destinations = [
       { icon: '🐷', name: 'Swimming Pigs (Exumas)' }, { icon: '🦈', name: 'Atlantis Aquarium' }, { icon: '🏖️', name: 'Cable Beach' },
       { icon: '🏰', name: 'Fort Charlotte' }, { icon: '🛒', name: 'Straw Market' }, { icon: '🤿', name: 'Snorkeling' },
       { icon: '🎉', name: 'Junkanoo Beach' }, { icon: '🍹', name: 'Rum Tasting' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Ital Food Stands', type: 'Rastafarian', price: '$', note: 'Potters Cay plant-based' }
+    ],
+    localDelights: [
+      { name: 'Conch Salad', type: 'Essential', desc: 'Fresh-made at Fish Fry citrus' },
+      { name: 'Cracked Conch', type: 'Fried', desc: 'Breaded conch everywhere' },
+      { name: 'Guava Duff', type: 'Dessert', desc: 'Boiled guava roll with sauce' }
+    ],
   },
   // ============ SOUTH AMERICA ============
   {
@@ -1951,7 +2466,17 @@ const destinations = [
       { icon: '🏛️', name: 'Machu Picchu' }, { icon: '⛪', name: 'Plaza de Armas' }, { icon: '🌄', name: 'Sacred Valley' },
       { icon: '🏰', name: 'Sacsayhuamán' }, { icon: '🌈', name: 'Rainbow Mountain' }, { icon: '🛒', name: 'San Pedro Market' },
       { icon: '🍽️', name: 'Peruvian Cooking Class' }, { icon: '🎨', name: 'San Blas Artisan District' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Green Point', type: 'Vegan', price: '$$', note: 'Multiple Peruvian vegan' },
+      { name: 'Korma Sutra', type: 'Vegetarian Indian', price: '$$', note: 'San Blas' },
+      { name: 'Prasada', type: 'Vegetarian', price: '$$', note: 'San Blas yoga cafe' }
+    ],
+    localDelights: [
+      { name: 'Ceviche', type: 'Essential', desc: 'Fresh fish citrus, Cicciolina' },
+      { name: 'Cuy', type: 'Adventurous', desc: 'Guinea pig traditional Andean' },
+      { name: 'Pisco Sour', type: 'National Cocktail', desc: 'Museo del Pisco flights' }
+    ],
   },
   {
     id: 'co-ctg', name: 'Cartagena', state: 'Bolívar', country: 'Colombia', region: 'South America', emoji: '🏝️',
@@ -1983,7 +2508,16 @@ const destinations = [
       { icon: '🏰', name: 'Walled City Walk' }, { icon: '🏖️', name: 'Rosario Islands' }, { icon: '🌅', name: 'Cafe del Mar Sunset' },
       { icon: '🏛️', name: 'Castillo San Felipe' }, { icon: '💃', name: 'Salsa Dancing' }, { icon: '🛒', name: 'Getsemaní Street Art' },
       { icon: '🍹', name: 'Rooftop Bar Hopping' }, { icon: '⛪', name: 'Cathedral Tour' }
-    ]
+    ],
+    plantBased: [
+      { name: 'Veganismo Cartagena', type: 'Vegan', price: '$', note: 'Getsemani local' },
+      { name: 'La Paletteria', type: 'Vegan Options', price: '$$', note: 'Getsemani options' }
+    ],
+    localDelights: [
+      { name: 'Ceviche', type: 'Essential', desc: 'La Cevicheria, Bourdain visited' },
+      { name: 'Arepas de Huevo', type: 'Street Food', desc: 'Fried corn cakes with egg' },
+      { name: 'Cocadas', type: 'Sweet', desc: 'Coconut candy from Palenqueras' }
+    ],
   }
 
 ];
@@ -1997,6 +2531,7 @@ let searchQuery = '';
 let selectedRegion = 'all';
 let expandedId = null;
 let activeTab = 'overview';
+let activeDiningSubTab = 'all';
 
 document.addEventListener('DOMContentLoaded', init);
 
@@ -2087,9 +2622,16 @@ function setTab(tab, event) {
   renderDestinations();
 }
 
+
+function setDiningSubTab(subTab, event) {
+  event.stopPropagation();
+  activeDiningSubTab = subTab;
+  renderDestinations();
+}
+
 function renderExpandedDetails(d) {
   const tabs = ['overview', 'hotels', 'dining', 'activities', 'cruises', 'traditions'];
-  const tabLabels = { overview: '📋 Overview', hotels: '🏨 Hotels', dining: '🍽️ Dining', activities: '🎯 Activities', cruises: '🚢 Cruises', traditions: '🎭 Traditions' };
+  const tabLabels = { overview: '📋 Overview', hotels: '🏨 Hotels', dining: '🍽️ Dining & Reservations', activities: '🎯 Activities', cruises: '🚢 Cruises', traditions: '🎭 Traditions' };
   
   return `
     <div class="dest-details">
@@ -2189,6 +2731,57 @@ function renderHotels(d) {
 }
 
 function renderDining(d) {
+  const hasPlantBased = d.plantBased && d.plantBased.length > 0;
+  const hasLocalDelights = d.localDelights && d.localDelights.length > 0;
+  
+  return `
+    <div class="detail-panel active">
+      <div class="reservation-card">
+        <h4>🔖 Make a Reservation</h4>
+        <div class="reservation-grid">
+          <a href="https://www.opentable.com/s?term=${encodeURIComponent(d.name)}" target="_blank" class="reservation-link">
+            <span class="icon">📅</span><span class="name">OpenTable</span><span class="desc">Book instantly</span>
+          </a>
+          <a href="https://resy.com/cities/${d.name.toLowerCase().replace(/\s+/g, '-')}" target="_blank" class="reservation-link">
+            <span class="icon">🎫</span><span class="name">Resy</span><span class="desc">Hot tables</span>
+          </a>
+          <a href="https://www.exploretock.com/search/?term=${encodeURIComponent(d.name)}" target="_blank" class="reservation-link">
+            <span class="icon">🍽️</span><span class="name">Tock</span><span class="desc">Tasting menus</span>
+          </a>
+          <a href="https://www.happycow.net/searchmap?s=3&location=${encodeURIComponent(d.name)}" target="_blank" class="reservation-link" style="border-color: var(--vegan);">
+            <span class="icon">🌱</span><span class="name">Happy Cow</span><span class="desc">Vegan & vegetarian</span>
+          </a>
+          <a href="https://www.thefork.com/search?cityId=${encodeURIComponent(d.name)}" target="_blank" class="reservation-link">
+            <span class="icon">🍴</span><span class="name">TheFork</span><span class="desc">EU reservations</span>
+          </a>
+          <a href="https://www.yelp.com/search?find_loc=${encodeURIComponent(d.name)}&find_desc=restaurants" target="_blank" class="reservation-link">
+            <span class="icon">⭐</span><span class="name">Yelp</span><span class="desc">Reviews</span>
+          </a>
+        </div>
+      </div>
+      
+      <div class="dining-subnav">
+        <button class="dining-subnav-btn${activeDiningSubTab === 'all' ? ' active' : ''}" onclick="setDiningSubTab('all', event)">🍽️ All Dining</button>
+        <button class="dining-subnav-btn vegan-btn${activeDiningSubTab === 'plantbased' ? ' active' : ''}" onclick="setDiningSubTab('plantbased', event)">🌱 Plant-Based</button>
+        <button class="dining-subnav-btn local-btn${activeDiningSubTab === 'local' ? ' active' : ''}" onclick="setDiningSubTab('local', event)">🏆 Local Specialties</button>
+      </div>
+      
+      ${activeDiningSubTab === 'all' || activeDiningSubTab === 'fine' ? renderFineDining(d) : ''}
+      ${(activeDiningSubTab === 'all' || activeDiningSubTab === 'plantbased') && hasPlantBased ? renderPlantBased(d) : ''}
+      ${(activeDiningSubTab === 'all' || activeDiningSubTab === 'local') && hasLocalDelights ? renderLocalDelights(d) : ''}
+      
+      <div class="booking-links">
+        <a href="https://www.opentable.com/s?term=${encodeURIComponent(d.name)}" target="_blank" class="booking-link" style="background: var(--gold); color: var(--bg-primary);">OpenTable</a>
+        <a href="https://resy.com/cities/${d.name.toLowerCase().replace(/\s+/g, '-')}" target="_blank" class="booking-link">Resy</a>
+        <a href="https://www.happycow.net/searchmap?s=3&location=${encodeURIComponent(d.name)}" target="_blank" class="booking-link vegan">🌱 Happy Cow</a>
+        <a href="https://guide.michelin.com/en/search?query=${encodeURIComponent(d.name)}" target="_blank" class="booking-link">Michelin Guide</a>
+        <a href="https://www.theinfatuation.com/search?query=${encodeURIComponent(d.name)}" target="_blank" class="booking-link">Infatuation</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderFineDining(d) {
   const renderTier = (tier, label, stars) => {
     if (!d.eateries[tier] || d.eateries[tier].length === 0) return '';
     return `
@@ -2206,17 +2799,43 @@ function renderDining(d) {
       </div>
     `;
   };
-  
+  return `${renderTier('star5', '5-Star Fine Dining', '⭐⭐⭐⭐⭐')}${renderTier('star4', '4-Star Upscale', '⭐⭐⭐⭐')}${renderTier('star3', '3-Star Casual', '⭐⭐⭐')}`;
+}
+
+function renderPlantBased(d) {
+  if (!d.plantBased || d.plantBased.length === 0) return '';
   return `
-    <div class="detail-panel active">
-      ${renderTier('star5', '5-Star Fine Dining', '⭐⭐⭐⭐⭐')}
-      ${renderTier('star4', '4-Star Upscale', '⭐⭐⭐⭐')}
-      ${renderTier('star3', '3-Star Casual', '⭐⭐⭐')}
-      <div class="booking-links">
-        <a href="https://www.opentable.com/s?term=${encodeURIComponent(d.name)}" target="_blank" class="booking-link">OpenTable</a>
-        <a href="https://www.yelp.com/search?find_loc=${encodeURIComponent(d.name)}&find_desc=restaurants" target="_blank" class="booking-link">Yelp</a>
-        <a href="https://www.tripadvisor.com/Restaurants-g${d.name.replace(/\s/g, '')}" target="_blank" class="booking-link">TripAdvisor</a>
-        <a href="https://guide.michelin.com/en/search?query=${encodeURIComponent(d.name)}" target="_blank" class="booking-link">Michelin Guide</a>
+    <div class="detail-section">
+      <h4>🌱 Plant-Based & Vegan Options</h4>
+      <div class="detail-grid">
+        ${d.plantBased.map(p => `
+          <div class="detail-item vegan">
+            <div class="detail-item-label">${p.type} • ${p.price}</div>
+            <div class="detail-item-value">${p.name}</div>
+            <div class="detail-item-note">${p.note}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top: 1rem;">
+        <a href="https://www.happycow.net/searchmap?s=3&location=${encodeURIComponent(d.name)}" target="_blank" class="booking-link vegan" onclick="event.stopPropagation();">🌱 Find More on Happy Cow</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderLocalDelights(d) {
+  if (!d.localDelights || d.localDelights.length === 0) return '';
+  return `
+    <div class="detail-section">
+      <h4>🏆 Must-Try Local Cuisine</h4>
+      <div class="local-delights-grid">
+        ${d.localDelights.map(l => `
+          <div class="local-delight-item">
+            <div class="local-delight-type">${l.type}</div>
+            <div class="local-delight-name">${l.name}</div>
+            <div class="local-delight-desc">${l.desc}</div>
+          </div>
+        `).join('')}
       </div>
     </div>
   `;
